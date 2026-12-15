@@ -305,6 +305,24 @@
             font-size: 56px;
             letter-spacing: 24px;
         }
+
+        /* B11313056期中考.txt 檔案面板 */
+        .midterm-file-panel {
+            display: none;
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+        }
+
+        .midterm-file-panel.active {
+            display: block;
+        }
+
+        .midterm-file-panel iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
     </style>
 </head>
 <body>
@@ -331,37 +349,42 @@
                     📝 期中考
                 </button>
 
+                <!-- B11313056期中考.txt 功能按鈕 -->
+                <button class="func-btn" id="btnMidtermFile">
+                    📄 B11313056期中考
+                </button>
+
                 <!-- 李柏逸的課表與行事曆按鈕 -->
-                <button class="func-btn" id="btnNotebook">
+                <button class="func-btn alt" id="btnNotebook">
                     🗓️ 李柏逸的課表與行事曆
                 </button>
 
-                <button class="func-btn alt" id="btnTheme">
+                <button class="func-btn" id="btnTheme">
                     🌓 切換深淺模式
                 </button>
 
-                <button class="func-btn" id="btnCopyLink">
+                <button class="func-btn alt" id="btnCopyLink">
                     🔗 複製網頁連結
                 </button>
                 <input type="text" id="shareUrlInput" value="">
 
-                <button class="func-btn alt" id="btnFullscreen">
+                <button class="func-btn" id="btnFullscreen">
                     🖥️ 進入全螢幕
                 </button>
 
-                <button class="func-btn" id="btnScore">
+                <button class="func-btn alt" id="btnScore">
                     📊 成績查詢
                 </button>
 
-                <button class="func-btn alt" id="btnTimetable">
+                <button class="func-btn" id="btnTimetable">
                     📅 我的課表
                 </button>
 
-                <button class="func-btn" id="btnBar">
+                <button class="func-btn alt" id="btnBar">
                     🍸 酒吧網頁
                 </button>
 
-                <button class="func-btn alt" id="btnAdmin">
+                <button class="func-btn" id="btnAdmin">
                     ⚙️ 酒吧店務管理
                 </button>
             </div>
@@ -385,6 +408,11 @@
                         <div class="vertical-text-red">李柏逸</div>
                     </div>
                 </div>
+            </div>
+
+            <!-- B11313056期中考.txt 面板 -->
+            <div class="midterm-file-panel" id="midtermFilePanel">
+                <iframe id="midtermFileIframe" src="B11313056期中考.txt" title="B11313056期中考"></iframe>
             </div>
 
             <!-- 成績查詢面板 -->
@@ -422,6 +450,7 @@
 
         const mainIframe = document.getElementById('mainIframe');
         const examPanel = document.getElementById('examPanel');
+        const midtermFilePanel = document.getElementById('midtermFilePanel');
         const scorePanel = document.getElementById('scorePanel');
         const notebookPanel = document.getElementById('notebookPanel');
         const timetablePanel = document.getElementById('timetablePanel');
@@ -433,6 +462,7 @@
         // 輔助函式：隱藏所有自訂檢視面板
         function hideAllViews() {
             examPanel.classList.remove('active');
+            midtermFilePanel.classList.remove('active');
             scorePanel.classList.remove('active');
             notebookPanel.classList.remove('active');
             timetablePanel.classList.remove('active');
@@ -481,6 +511,13 @@
         btnExam.addEventListener('click', () => {
             hideAllViews();
             examPanel.classList.add('active');
+        });
+
+        // 功能：點擊「📄 B11313056期中考」，顯示 B11313056期中考.txt 內容
+        const btnMidtermFile = document.getElementById('btnMidtermFile');
+        btnMidtermFile.addEventListener('click', () => {
+            hideAllViews();
+            midtermFilePanel.classList.add('active');
         });
 
         // 功能：李柏逸的課表與行事曆 (改為彈出卡片面板)

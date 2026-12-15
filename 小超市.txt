@@ -1,0 +1,64 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>李柏逸拍賣會場</title>
+</head>
+<body bgcolor=pink text=brown>
+<marquee><h1>李柏逸拍賣會場</h1></marquee>
+
+<form id="auctionForm" action="" method="post">
+    <p>一、拍賣品<br>
+        RM (2480元) <input type=checkbox name='RM' value=1>
+        <img src=RM.jpg width=250>
+        A星 (2100元) <input type=checkbox name='A星' value=1>
+        <img src=A星.jpg width=250>
+    </p>
+    <p>二、附件:吊飾 (350元) <img src=吊飾1.jpg width=150><br>
+        <label><input type="radio" name="吊飾1" value="0" checked>0</label>
+        <label><input type="radio" name="吊飾1" value="1">1</label>
+        <label><input type="radio" name="吊飾1" value="2">2</label>
+        <label><input type="radio" name="吊飾1" value="3">3</label>
+        <label><input type="radio" name="吊飾1" value="4">4</label>
+    </p>
+    <p><input type="submit" value="點我送出"></p>
+</form>
+
+<div id="output"></div>
+
+<script>
+document.getElementById('auctionForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const RM = this.querySelector('input[name="RM"]').checked;
+    const A星 = this.querySelector('input[name="A星"]').checked;
+    const checkedCharm = this.querySelector('input[name="吊飾1"]:checked');
+    const 吊飾1 = checkedCharm ? parseInt(checkedCharm.value, 10) : 0;
+
+    let sum = 0;
+    let lines = [];
+
+    if (RM) {
+        lines.push("您買了一個RM包包，恭喜! 恭喜!");
+        sum += 2480;
+    }
+    if (A星) {
+        lines.push("您買了一個A星包包，恭喜! 恭喜!");
+        sum += 2100;
+    }
+    if (吊飾1) {
+        lines.push("您買了 " + 吊飾1 + " 個吊飾，恭喜!");
+        sum += 吊飾1 * 350;
+    }
+
+    if (RM || A星) {
+        lines.push("總價= " + sum + " ,從您的帳戶扣除，謝謝光臨");
+    } else {
+        lines.push("最少要買一個包包喔");
+    }
+
+    document.getElementById('output').innerHTML = lines.join("<br>");
+});
+</script>
+
+</body>
+</html>
